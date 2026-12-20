@@ -1,14 +1,27 @@
-# library-cli
+<p align="center">
+  <img src="assets/banner.png" alt="library-cli: give a small local AI a library card" width="100%">
+</p>
 
-Give a small AI model that runs on your own computer a library card.
+<p align="center">
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-030B16?style=flat-square">
+  <img alt="Runs on Ollama" src="https://img.shields.io/badge/runs%20on-Ollama-030B16?style=flat-square">
+  <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-030B16?style=flat-square">
+</p>
 
-`library` lets a local model (through [Ollama](https://ollama.com)) search and read **your own
-documents** (PDF, EPUB, saved web pages) or **Wikipedia**, then answer with the page it read.
-The model decides by itself when it knows the answer and when it should look it up.
-Nothing leaves your computer except Wikipedia searches, and only when you ask for them.
+`library` lets a small model that runs on your own computer (through [Ollama](https://ollama.com))
+search and read **your own documents** (PDF, EPUB, saved web pages) or **Wikipedia**, then answer
+with the page it read. The model decides by itself when it knows the answer and when it should
+look it up. Nothing leaves your computer except Wikipedia searches, and only when you ask for them.
+
+<p align="center">
+  <img src="assets/demo-docs.gif" alt="The same question from memory and with a library of textbooks: from memory the model says it cannot be answered; with the books it searches, calculates and answers 8, citing page 44" width="100%">
+</p>
+
+<details>
+<summary>The same run as plain text</summary>
 
 ```
-$ library ask "Alphonso splits his weekly money between burgers and bus tickets. If he buys 3 burgers, how many bus tickets can he still buy?" --docs ~/Economics
+$ library ask "Alphonso splits his weekly money between burgers and bus tickets. If he buys 3 burgers, how many bus tickets can he still buy?" --docs ~/Textbooks
 > search words=burger bus ticket money
 > calc expression=(10 - 3 * 2) / 0.5
 
@@ -22,7 +35,7 @@ Source: Book 4 (Principles of Economics), page 44
 [documents, qwen3.5:4b, 14.1s]
 ```
 
-Without the book, the same model said the question could not be answered.
+</details>
 
 ## What you need
 
@@ -58,6 +71,12 @@ library ask "Why does rent control cause a shortage?" --docs ~/StudyNotes
 library ask "Who is the current UK prime minister?" --wiki
 library ask "Who is the current UK prime minister?" --no-docs   # memory only, to compare
 ```
+
+With `--wiki` it looks up anything that may have changed since the model was trained:
+
+<p align="center">
+  <img src="assets/demo-wiki.gif" alt="Who is the current pope? From memory the model says Pope Francis; with Wikipedia it searches, reads the article and answers Pope Leo XIV" width="100%">
+</p>
 
 Without `--docs`, it uses the folder you are in. The first time it opens a big book it reads
 the whole file once (a 1,000-page PDF took about 10 seconds on a recent Mac); after that it is instant.
