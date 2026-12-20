@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "library-cli"
+version = "0.1.0"
+description = "Let a small local model (Ollama) search and read your own PDFs, EPUBs and web pages, or Wikipedia."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = ["pypdf>=4"]
+keywords = ["ollama", "llm", "local", "pdf", "rag", "tool-calling", "wikipedia"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+]
+
+[project.scripts]
+library = "library_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
